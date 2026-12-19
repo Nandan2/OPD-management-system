@@ -1,0 +1,11 @@
+{
+  "validation_primary_score": 0.82636,
+  "emergency_recall": 0.882927,
+  "safety_score": 0.821039,
+  "department_accuracy": 0.880764,
+  "red_flag_micro_f1": 0.690745,
+  "abstention_rate": 0.0176,
+  "miss_multiplier": 2.0,
+  "submission_rows": 8872,
+  "elapsed_seconds": 797.2
+}

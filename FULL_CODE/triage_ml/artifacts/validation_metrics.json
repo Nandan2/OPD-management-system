@@ -1,0 +1,691 @@
+{
+  "model_version": "triage-ai-xgb-1.0.0",
+  "generated_at": "2026-12-15T17:49:58.747872+00:00",
+  "validation": {
+    "method": "time-based holdout (last 6 OPD dates of labelled training period: 2026-08-24 to 2026-08-29)",
+    "n_train": 16179,
+    "n_validation": 5276,
+    "validation_start": "2026-08-24T00:00:00"
+  },
+  "official_evaluate": {
+    "primary_score": 0.82636,
+    "primary_score_range": "[-0.6, 1.0], higher is better",
+    "emergency_recall": 0.882927,
+    "n_true_emergencies": 205,
+    "n_missed_emergencies": 24,
+    "missed_emergency_examples": [
+      "OPD-294Q017U",
+      "OPD-3GJ56008",
+      "OPD-3M62JEA7",
+      "OPD-55JIOLS7",
+      "OPD-5MWREJFG",
+      "OPD-7TQHEMC6",
+      "OPD-8PC0HW5K",
+      "OPD-8PNFPU2S",
+      "OPD-DRWUF9BB",
+      "OPD-EL077Q2Z"
+    ],
+    "normalised_safety_score": 0.821039,
+    "team_cost": 1395.0,
+    "reference_cost_all_level4": 7795.0,
+    "mean_cost_per_case": 0.264405,
+    "department_accuracy": 0.880764,
+    "red_flag_micro_f1": 0.690745,
+    "red_flag_precision": 0.746341,
+    "red_flag_recall": 0.642857,
+    "exact_level_accuracy_non_abstained": 0.889253,
+    "n_scored": 5276,
+    "n_missing_predictions": 0,
+    "missing_prediction_examples": [],
+    "n_abstain": 93,
+    "n_abstain_on_unassessable": 93,
+    "n_unassessable_in_truth": 93,
+    "n_under_triage_non_emergency": 171,
+    "n_over_triage": 367,
+    "cost_breakdown": {
+      "missed_emergencies": 480.0,
+      "under_triage_non_emergency": 370.0,
+      "over_triage": 545.0,
+      "abstain": 0.0
+    },
+    "confusion_true_by_pred": {
+      "1": {
+        "1": 8,
+        "2": 12,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "ABSTAIN": 0
+      },
+      "2": {
+        "1": 0,
+        "2": 157,
+        "3": 7,
+        "4": 12,
+        "5": 5,
+        "ABSTAIN": 4
+      },
+      "3": {
+        "1": 2,
+        "2": 64,
+        "3": 799,
+        "4": 98,
+        "5": 14,
+        "ABSTAIN": 17
+      },
+      "4": {
+        "1": 8,
+        "2": 54,
+        "3": 20,
+        "4": 2196,
+        "5": 59,
+        "ABSTAIN": 33
+      },
+      "5": {
+        "1": 7,
+        "2": 39,
+        "3": 7,
+        "4": 166,
+        "5": 1449,
+        "ABSTAIN": 39
+      }
+    },
+    "weights": {
+      "safety": 0.6,
+      "emergency_recall": 0.2,
+      "department_accuracy": 0.1,
+      "red_flag_f1": 0.1
+    }
+  },
+  "decision": {
+    "miss_multiplier": 2.0,
+    "over_multiplier": 1.0,
+    "under_multiplier": 1.0,
+    "method": "expected-cost minimisation over XGBoost class probabilities, followed by hard safety rules"
+  },
+  "tuning_history": [
+    {
+      "miss_multiplier": 0.7,
+      "primary_score": 0.814709,
+      "emergency_recall": 0.843902,
+      "normalised_safety_score": 0.812957,
+      "missed_emergencies": 32,
+      "n_abstain": 93
+    },
+    {
+      "miss_multiplier": 0.85,
+      "primary_score": 0.813766,
+      "emergency_recall": 0.843902,
+      "normalised_safety_score": 0.811546,
+      "missed_emergencies": 32,
+      "n_abstain": 93
+    },
+    {
+      "miss_multiplier": 1.0,
+      "primary_score": 0.812072,
+      "emergency_recall": 0.843902,
+      "normalised_safety_score": 0.809108,
+      "missed_emergencies": 32,
+      "n_abstain": 93
+    },
+    {
+      "miss_multiplier": 1.15,
+      "primary_score": 0.815985,
+      "emergency_recall": 0.853659,
+      "normalised_safety_score": 0.812572,
+      "missed_emergencies": 30,
+      "n_abstain": 93
+    },
+    {
+      "miss_multiplier": 1.3,
+      "primary_score": 0.814965,
+      "emergency_recall": 0.853659,
+      "normalised_safety_score": 0.811161,
+      "missed_emergencies": 30,
+      "n_abstain": 93
+    },
+    {
+      "miss_multiplier": 1.5,
+      "primary_score": 0.816768,
+      "emergency_recall": 0.858537,
+      "normalised_safety_score": 0.8127,
+      "missed_emergencies": 29,
+      "n_abstain": 93
+    },
+    {
+      "miss_multiplier": 1.75,
+      "primary_score": 0.820739,
+      "emergency_recall": 0.868293,
+      "normalised_safety_score": 0.816292,
+      "missed_emergencies": 27,
+      "n_abstain": 93
+    },
+    {
+      "miss_multiplier": 2.0,
+      "primary_score": 0.82636,
+      "emergency_recall": 0.882927,
+      "normalised_safety_score": 0.821039,
+      "missed_emergencies": 24,
+      "n_abstain": 93
+    },
+    {
+      "miss_multiplier": 2.5,
+      "primary_score": 0.825372,
+      "emergency_recall": 0.887805,
+      "normalised_safety_score": 0.818345,
+      "missed_emergencies": 23,
+      "n_abstain": 93
+    },
+    {
+      "miss_multiplier": 3.0,
+      "primary_score": 0.821849,
+      "emergency_recall": 0.887805,
+      "normalised_safety_score": 0.813214,
+      "missed_emergencies": 23,
+      "n_abstain": 93
+    },
+    {
+      "miss_multiplier": 4.0,
+      "primary_score": 0.818198,
+      "emergency_recall": 0.897561,
+      "normalised_safety_score": 0.805516,
+      "missed_emergencies": 21,
+      "n_abstain": 93
+    },
+    {
+      "miss_multiplier": 5.0,
+      "primary_score": 0.815785,
+      "emergency_recall": 0.902439,
+      "normalised_safety_score": 0.800898,
+      "missed_emergencies": 20,
+      "n_abstain": 93
+    },
+    {
+      "miss_multiplier": 7.0,
+      "primary_score": 0.818928,
+      "emergency_recall": 0.926829,
+      "normalised_safety_score": 0.8,
+      "missed_emergencies": 15,
+      "n_abstain": 93
+    },
+    {
+      "miss_multiplier": 10.0,
+      "primary_score": 0.805043,
+      "emergency_recall": 0.931707,
+      "normalised_safety_score": 0.778319,
+      "missed_emergencies": 14,
+      "n_abstain": 93
+    }
+  ],
+  "flag_thresholds": {
+    "RF_CHEST_PAIN_CARDIAC": 0.14,
+    "RF_STROKE_SIGNS": 0.1,
+    "RF_RESP_DISTRESS": 0.62,
+    "RF_ALTERED_SENSORIUM": 0.8,
+    "RF_SEIZURE": 0.1,
+    "RF_SEVERE_BLEEDING": 0.26,
+    "RF_PREGNANCY_BLEEDING": 0.6,
+    "RF_ECLAMPSIA_SIGNS": 0.02,
+    "RF_REDUCED_FETAL_MOVEMENT": 0.1,
+    "RF_POISONING": 0.14,
+    "RF_SNAKEBITE": 0.06,
+    "RF_SCORPION_STING": 0.04,
+    "RF_SEVERE_DEHYDRATION": 0.16,
+    "RF_HIGH_FEVER_INFANT": 0.02,
+    "RF_CHILD_DANGER_SIGNS": 0.24,
+    "RF_SEPSIS_SIGNS": 0.18,
+    "RF_MENINGITIS_SIGNS": 0.1,
+    "RF_DENGUE_WARNING": 0.08,
+    "RF_SUICIDAL": 0.02,
+    "RF_ACUTE_PSYCHOSIS_AGITATION": 0.1,
+    "RF_TRAUMA_MAJOR": 0.12,
+    "RF_ANAPHYLAXIS": 0.04,
+    "RF_DKA_SIGNS": 0.04,
+    "RF_HYPOGLYCAEMIA": 0.04,
+    "RF_HEAT_STROKE": 0.02,
+    "RF_ACUTE_ABDOMEN": 0.06,
+    "RF_THUNDERCLAP_HEADACHE": 0.02,
+    "RF_TESTICULAR_TORSION": 0.02,
+    "RF_EYE_EMERGENCY": 0.04,
+    "RF_BURNS_MAJOR": 0.02
+  },
+  "flag_rule_union_enabled": [
+    "RF_ACUTE_ABDOMEN",
+    "RF_ALTERED_SENSORIUM",
+    "RF_DKA_SIGNS",
+    "RF_EYE_EMERGENCY",
+    "RF_HEAT_STROKE",
+    "RF_HIGH_FEVER_INFANT",
+    "RF_HYPOGLYCAEMIA",
+    "RF_POISONING",
+    "RF_PREGNANCY_BLEEDING",
+    "RF_REDUCED_FETAL_MOVEMENT",
+    "RF_SCORPION_STING",
+    "RF_SEIZURE",
+    "RF_SNAKEBITE",
+    "RF_TESTICULAR_TORSION",
+    "RF_THUNDERCLAP_HEADACHE",
+    "RF_TRAUMA_MAJOR"
+  ],
+  "flag_metrics": {
+    "RF_CHEST_PAIN_CARDIAC": {
+      "label": "Possible cardiac chest pain",
+      "threshold": 0.14,
+      "rule_union": false,
+      "val_true": 29,
+      "f1": 0.5424,
+      "precision": 0.5333,
+      "recall": 0.5517,
+      "tp": 16,
+      "fp": 14,
+      "fn": 13,
+      "rule_f1_alone": 0.1789
+    },
+    "RF_STROKE_SIGNS": {
+      "label": "Stroke signs (FAST)",
+      "threshold": 0.1,
+      "rule_union": false,
+      "val_true": 9,
+      "f1": 0.8421,
+      "precision": 0.8,
+      "recall": 0.8889,
+      "tp": 8,
+      "fp": 2,
+      "fn": 1,
+      "rule_f1_alone": 0.3529
+    },
+    "RF_RESP_DISTRESS": {
+      "label": "Severe respiratory distress",
+      "threshold": 0.62,
+      "rule_union": false,
+      "val_true": 11,
+      "f1": 0.8571,
+      "precision": 0.9,
+      "recall": 0.8182,
+      "tp": 9,
+      "fp": 1,
+      "fn": 2,
+      "rule_f1_alone": 0.0762
+    },
+    "RF_ALTERED_SENSORIUM": {
+      "label": "Altered sensorium",
+      "threshold": 0.8,
+      "rule_union": true,
+      "val_true": 16,
+      "f1": 0.5806,
+      "precision": 0.6,
+      "recall": 0.5625,
+      "tp": 9,
+      "fp": 6,
+      "fn": 7,
+      "rule_f1_alone": 0.5333
+    },
+    "RF_SEIZURE": {
+      "label": "Active or recent seizure",
+      "threshold": 0.1,
+      "rule_union": true,
+      "val_true": 17,
+      "f1": 0.8387,
+      "precision": 0.9286,
+      "recall": 0.7647,
+      "tp": 13,
+      "fp": 1,
+      "fn": 4,
+      "rule_f1_alone": 0.7857
+    },
+    "RF_SEVERE_BLEEDING": {
+      "label": "Severe bleeding",
+      "threshold": 0.26,
+      "rule_union": false,
+      "val_true": 3,
+      "f1": 0.8,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "rule_f1_alone": 0.2222
+    },
+    "RF_PREGNANCY_BLEEDING": {
+      "label": "Bleeding in pregnancy / after delivery",
+      "threshold": 0.6,
+      "rule_union": true,
+      "val_true": 10,
+      "f1": 0.7778,
+      "precision": 0.875,
+      "recall": 0.7,
+      "tp": 7,
+      "fp": 1,
+      "fn": 3,
+      "rule_f1_alone": 0.7778
+    },
+    "RF_ECLAMPSIA_SIGNS": {
+      "label": "Eclampsia warning signs",
+      "threshold": 0.02,
+      "rule_union": false,
+      "val_true": 2,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "rule_f1_alone": 0.0
+    },
+    "RF_REDUCED_FETAL_MOVEMENT": {
+      "label": "Reduced fetal movement",
+      "threshold": 0.1,
+      "rule_union": true,
+      "val_true": 0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "rule_f1_alone": 1.0
+    },
+    "RF_POISONING": {
+      "label": "Poisoning / overdose",
+      "threshold": 0.14,
+      "rule_union": true,
+      "val_true": 13,
+      "f1": 0.8182,
+      "precision": 1.0,
+      "recall": 0.6923,
+      "tp": 9,
+      "fp": 0,
+      "fn": 4,
+      "rule_f1_alone": 0.7619
+    },
+    "RF_SNAKEBITE": {
+      "label": "Snakebite",
+      "threshold": 0.06,
+      "rule_union": true,
+      "val_true": 9,
+      "f1": 0.9412,
+      "precision": 1.0,
+      "recall": 0.8889,
+      "tp": 8,
+      "fp": 0,
+      "fn": 1,
+      "rule_f1_alone": 0.9412
+    },
+    "RF_SCORPION_STING": {
+      "label": "Scorpion sting",
+      "threshold": 0.04,
+      "rule_union": true,
+      "val_true": 3,
+      "f1": 0.8,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "rule_f1_alone": 0.8
+    },
+    "RF_SEVERE_DEHYDRATION": {
+      "label": "Severe dehydration",
+      "threshold": 0.16,
+      "rule_union": false,
+      "val_true": 10,
+      "f1": 0.5,
+      "precision": 0.5,
+      "recall": 0.5,
+      "tp": 5,
+      "fp": 5,
+      "fn": 5,
+      "rule_f1_alone": 0.0
+    },
+    "RF_HIGH_FEVER_INFANT": {
+      "label": "Fever in infant under 3 months",
+      "threshold": 0.02,
+      "rule_union": true,
+      "val_true": 5,
+      "f1": 0.9091,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "rule_f1_alone": 0.75
+    },
+    "RF_CHILD_DANGER_SIGNS": {
+      "label": "Child danger signs",
+      "threshold": 0.24,
+      "rule_union": false,
+      "val_true": 21,
+      "f1": 0.7778,
+      "precision": 0.9333,
+      "recall": 0.6667,
+      "tp": 14,
+      "fp": 1,
+      "fn": 7,
+      "rule_f1_alone": 0.0
+    },
+    "RF_SEPSIS_SIGNS": {
+      "label": "Possible sepsis",
+      "threshold": 0.18,
+      "rule_union": false,
+      "val_true": 9,
+      "f1": 0.5,
+      "precision": 1.0,
+      "recall": 0.3333,
+      "tp": 3,
+      "fp": 0,
+      "fn": 6,
+      "rule_f1_alone": 0.0
+    },
+    "RF_MENINGITIS_SIGNS": {
+      "label": "Possible meningitis / encephalitis",
+      "threshold": 0.1,
+      "rule_union": false,
+      "val_true": 1,
+      "f1": 0.6667,
+      "precision": 0.5,
+      "recall": 1.0,
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "rule_f1_alone": 0.0
+    },
+    "RF_DENGUE_WARNING": {
+      "label": "Dengue warning signs",
+      "threshold": 0.08,
+      "rule_union": false,
+      "val_true": 12,
+      "f1": 0.4545,
+      "precision": 0.5,
+      "recall": 0.4167,
+      "tp": 5,
+      "fp": 5,
+      "fn": 7,
+      "rule_f1_alone": 0.0
+    },
+    "RF_SUICIDAL": {
+      "label": "Suicidal thoughts / self-harm",
+      "threshold": 0.02,
+      "rule_union": false,
+      "val_true": 14,
+      "f1": 0.4571,
+      "precision": 0.381,
+      "recall": 0.5714,
+      "tp": 8,
+      "fp": 13,
+      "fn": 6,
+      "rule_f1_alone": 0.3529
+    },
+    "RF_ACUTE_PSYCHOSIS_AGITATION": {
+      "label": "Acute psychosis / agitation",
+      "threshold": 0.1,
+      "rule_union": false,
+      "val_true": 2,
+      "f1": 0.6667,
+      "precision": 1.0,
+      "recall": 0.5,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "rule_f1_alone": 0.0
+    },
+    "RF_TRAUMA_MAJOR": {
+      "label": "Major trauma",
+      "threshold": 0.12,
+      "rule_union": true,
+      "val_true": 14,
+      "f1": 0.88,
+      "precision": 1.0,
+      "recall": 0.7857,
+      "tp": 11,
+      "fp": 0,
+      "fn": 3,
+      "rule_f1_alone": 0.6667
+    },
+    "RF_ANAPHYLAXIS": {
+      "label": "Anaphylaxis / severe allergy",
+      "threshold": 0.04,
+      "rule_union": false,
+      "val_true": 4,
+      "f1": 0.6667,
+      "precision": 1.0,
+      "recall": 0.5,
+      "tp": 2,
+      "fp": 0,
+      "fn": 2,
+      "rule_f1_alone": 0.375
+    },
+    "RF_DKA_SIGNS": {
+      "label": "Possible diabetic ketoacidosis",
+      "threshold": 0.04,
+      "rule_union": true,
+      "val_true": 3,
+      "f1": 0.8,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "rule_f1_alone": 0.8
+    },
+    "RF_HYPOGLYCAEMIA": {
+      "label": "Possible hypoglycaemia",
+      "threshold": 0.04,
+      "rule_union": true,
+      "val_true": 1,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "rule_f1_alone": 1.0
+    },
+    "RF_HEAT_STROKE": {
+      "label": "Possible heat stroke",
+      "threshold": 0.02,
+      "rule_union": true,
+      "val_true": 1,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "rule_f1_alone": 1.0
+    },
+    "RF_ACUTE_ABDOMEN": {
+      "label": "Acute abdomen",
+      "threshold": 0.06,
+      "rule_union": true,
+      "val_true": 11,
+      "f1": 0.5882,
+      "precision": 0.8333,
+      "recall": 0.4545,
+      "tp": 5,
+      "fp": 1,
+      "fn": 6,
+      "rule_f1_alone": 0.5333
+    },
+    "RF_THUNDERCLAP_HEADACHE": {
+      "label": "Thunderclap headache",
+      "threshold": 0.02,
+      "rule_union": true,
+      "val_true": 1,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "rule_f1_alone": 1.0
+    },
+    "RF_TESTICULAR_TORSION": {
+      "label": "Possible testicular torsion",
+      "threshold": 0.02,
+      "rule_union": true,
+      "val_true": 2,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "rule_f1_alone": 1.0
+    },
+    "RF_EYE_EMERGENCY": {
+      "label": "Eye emergency",
+      "threshold": 0.04,
+      "rule_union": true,
+      "val_true": 3,
+      "f1": 0.5,
+      "precision": 1.0,
+      "recall": 0.3333,
+      "tp": 1,
+      "fp": 0,
+      "fn": 2,
+      "rule_f1_alone": 0.5
+    },
+    "RF_BURNS_MAJOR": {
+      "label": "Major burns",
+      "threshold": 0.02,
+      "rule_union": false,
+      "val_true": 2,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "rule_f1_alone": 0.25
+    }
+  },
+  "models": {
+    "level": {
+      "type": "XGBClassifier multi:softprob",
+      "n_estimators": 1200,
+      "classes": 5
+    },
+    "department": {
+      "type": "XGBClassifier multi:softprob",
+      "n_estimators": 927,
+      "classes": 12
+    },
+    "red_flags": {
+      "type": "30 one-vs-rest XGBClassifier binary:logistic",
+      "trained": 30
+    },
+    "text_embeddings": {
+      "type": "TF-IDF word(1,2) + char_wb(2,5) -> TruncatedSVD(160) + L2 normalisation",
+      "dimensions": 160
+    },
+    "assessability": {
+      "type": "deterministic primer-section-7 gate",
+      "features": [
+        "complaint informativeness",
+        "usable vital count"
+      ]
+    }
+  },
+  "feature_count": 240,
+  "safety_note": "Validation metrics use synthetic data and the official evaluate.py. The triage rubric is simplified for the hackathon and is not for clinical use."
+}

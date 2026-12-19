@@ -1,0 +1,341 @@
+{
+  "simulated": true,
+  "title": "Queue simulation: first-come-first-served vs urgency-prioritized",
+  "generated_at": "2026-12-15T23:27:47",
+  "source": "data/arrival_log.csv joined to labelled training visits (2026-08-03 to 2026-08-29)",
+  "method": "Deterministic discrete-event simulation. Each OPD day is replayed with 2 doctors from 08:00, using the recorded consult_minutes. FCFS starts come from arrival_log.fcfs_consult_start_ts. The urgency queue uses TRIAGE AI predicted triage levels as non-preemptive priorities (ABSTAIN = top priority). True emergency labels are used only to summarise waiting times.",
+  "assumptions": [
+    "Two doctors at the first-contact desk, starting at 08:00 (same as the pack's FCFS simulation).",
+    "Consult duration is independent of condition and equals the recorded consult_minutes.",
+    "Urgency priority comes from real TRIAGE AI predictions, not from ground-truth labels.",
+    "No breaks, no emergencies arriving by ambulance bypassing the queue, and no doctor hand-offs.",
+    "This is a simulation on synthetic data. It is not a measured hospital outcome or a clinical guarantee."
+  ],
+  "parameters": {
+    "doctors": 2,
+    "opd_start": "08:00",
+    "n_days": 27
+  },
+  "emergency": {
+    "n_true_emergencies": 855,
+    "fcfs": {
+      "mean": 33.97,
+      "median": 25.33,
+      "p90": 90.38,
+      "seen_within_15_min_rate": 0.3743,
+      "seen_within_30_min_rate": 0.5696
+    },
+    "urgency_prioritized": {
+      "mean": 0.3,
+      "median": 0.25,
+      "p90": 0.66,
+      "seen_within_15_min_rate": 1.0,
+      "seen_within_30_min_rate": 1.0
+    },
+    "reduction_mean_minutes": 33.67,
+    "reduction_median_minutes": 25.08,
+    "reduction_p90_minutes": 89.72,
+    "reduction_mean_percent": 99.1
+  },
+  "overall": {
+    "n_visits": 21455,
+    "fcfs": {
+      "mean": 34.72,
+      "median": 24.48,
+      "p90": 94.25
+    },
+    "urgency_prioritized": {
+      "mean": 34.92,
+      "median": 1.37,
+      "p90": 133.55
+    },
+    "reduction_mean_minutes": -0.21,
+    "non_emergency_fcfs_mean": 34.75,
+    "non_emergency_urgency_mean": 36.36,
+    "non_emergency_increase_minutes": 1.61
+  },
+  "by_day": [
+    {
+      "date": "2026-08-03",
+      "visits": 1124,
+      "true_emergencies": 43,
+      "fcfs_emergency_mean_wait": 70.7,
+      "urgency_emergency_mean_wait": 0.4,
+      "fcfs_all_mean_wait": 70.1,
+      "urgency_all_mean_wait": 69.3
+    },
+    {
+      "date": "2026-08-04",
+      "visits": 899,
+      "true_emergencies": 45,
+      "fcfs_emergency_mean_wait": 28.4,
+      "urgency_emergency_mean_wait": 0.3,
+      "fcfs_all_mean_wait": 30.7,
+      "urgency_all_mean_wait": 32.3
+    },
+    {
+      "date": "2026-08-05",
+      "visits": 821,
+      "true_emergencies": 34,
+      "fcfs_emergency_mean_wait": 18.5,
+      "urgency_emergency_mean_wait": 0.3,
+      "fcfs_all_mean_wait": 19.1,
+      "urgency_all_mean_wait": 19.8
+    },
+    {
+      "date": "2026-08-06",
+      "visits": 842,
+      "true_emergencies": 28,
+      "fcfs_emergency_mean_wait": 25.8,
+      "urgency_emergency_mean_wait": 0.4,
+      "fcfs_all_mean_wait": 21.0,
+      "urgency_all_mean_wait": 21.4
+    },
+    {
+      "date": "2026-08-07",
+      "visits": 827,
+      "true_emergencies": 44,
+      "fcfs_emergency_mean_wait": 19.8,
+      "urgency_emergency_mean_wait": 0.3,
+      "fcfs_all_mean_wait": 20.0,
+      "urgency_all_mean_wait": 20.0
+    },
+    {
+      "date": "2026-08-08",
+      "visits": 734,
+      "true_emergencies": 30,
+      "fcfs_emergency_mean_wait": 7.4,
+      "urgency_emergency_mean_wait": 0.2,
+      "fcfs_all_mean_wait": 7.9,
+      "urgency_all_mean_wait": 7.8
+    },
+    {
+      "date": "2026-08-09",
+      "visits": 249,
+      "true_emergencies": 6,
+      "fcfs_emergency_mean_wait": 0.2,
+      "urgency_emergency_mean_wait": 0.1,
+      "fcfs_all_mean_wait": 0.2,
+      "urgency_all_mean_wait": 0.2
+    },
+    {
+      "date": "2026-08-10",
+      "visits": 1165,
+      "true_emergencies": 45,
+      "fcfs_emergency_mean_wait": 82.5,
+      "urgency_emergency_mean_wait": 0.3,
+      "fcfs_all_mean_wait": 83.9,
+      "urgency_all_mean_wait": 84.6
+    },
+    {
+      "date": "2026-08-11",
+      "visits": 931,
+      "true_emergencies": 41,
+      "fcfs_emergency_mean_wait": 36.5,
+      "urgency_emergency_mean_wait": 0.3,
+      "fcfs_all_mean_wait": 39.0,
+      "urgency_all_mean_wait": 37.7
+    },
+    {
+      "date": "2026-08-12",
+      "visits": 872,
+      "true_emergencies": 36,
+      "fcfs_emergency_mean_wait": 34.4,
+      "urgency_emergency_mean_wait": 0.2,
+      "fcfs_all_mean_wait": 33.7,
+      "urgency_all_mean_wait": 34.0
+    },
+    {
+      "date": "2026-08-13",
+      "visits": 850,
+      "true_emergencies": 22,
+      "fcfs_emergency_mean_wait": 22.2,
+      "urgency_emergency_mean_wait": 0.2,
+      "fcfs_all_mean_wait": 19.5,
+      "urgency_all_mean_wait": 18.5
+    },
+    {
+      "date": "2026-08-14",
+      "visits": 833,
+      "true_emergencies": 29,
+      "fcfs_emergency_mean_wait": 17.3,
+      "urgency_emergency_mean_wait": 0.2,
+      "fcfs_all_mean_wait": 21.8,
+      "urgency_all_mean_wait": 21.6
+    },
+    {
+      "date": "2026-08-15",
+      "visits": 269,
+      "true_emergencies": 11,
+      "fcfs_emergency_mean_wait": 0.6,
+      "urgency_emergency_mean_wait": 0.2,
+      "fcfs_all_mean_wait": 0.6,
+      "urgency_all_mean_wait": 0.6
+    },
+    {
+      "date": "2026-08-16",
+      "visits": 274,
+      "true_emergencies": 11,
+      "fcfs_emergency_mean_wait": 0.5,
+      "urgency_emergency_mean_wait": 0.1,
+      "fcfs_all_mean_wait": 1.1,
+      "urgency_all_mean_wait": 1.1
+    },
+    {
+      "date": "2026-08-17",
+      "visits": 1156,
+      "true_emergencies": 47,
+      "fcfs_emergency_mean_wait": 81.6,
+      "urgency_emergency_mean_wait": 0.3,
+      "fcfs_all_mean_wait": 86.7,
+      "urgency_all_mean_wait": 86.2
+    },
+    {
+      "date": "2026-08-18",
+      "visits": 905,
+      "true_emergencies": 34,
+      "fcfs_emergency_mean_wait": 32.1,
+      "urgency_emergency_mean_wait": 0.3,
+      "fcfs_all_mean_wait": 30.9,
+      "urgency_all_mean_wait": 31.3
+    },
+    {
+      "date": "2026-08-19",
+      "visits": 806,
+      "true_emergencies": 27,
+      "fcfs_emergency_mean_wait": 14.6,
+      "urgency_emergency_mean_wait": 0.2,
+      "fcfs_all_mean_wait": 14.5,
+      "urgency_all_mean_wait": 15.2
+    },
+    {
+      "date": "2026-08-20",
+      "visits": 776,
+      "true_emergencies": 37,
+      "fcfs_emergency_mean_wait": 18.1,
+      "urgency_emergency_mean_wait": 0.3,
+      "fcfs_all_mean_wait": 16.7,
+      "urgency_all_mean_wait": 16.9
+    },
+    {
+      "date": "2026-08-21",
+      "visits": 821,
+      "true_emergencies": 39,
+      "fcfs_emergency_mean_wait": 24.4,
+      "urgency_emergency_mean_wait": 0.4,
+      "fcfs_all_mean_wait": 20.1,
+      "urgency_all_mean_wait": 20.2
+    },
+    {
+      "date": "2026-08-22",
+      "visits": 768,
+      "true_emergencies": 31,
+      "fcfs_emergency_mean_wait": 11.9,
+      "urgency_emergency_mean_wait": 0.3,
+      "fcfs_all_mean_wait": 12.3,
+      "urgency_all_mean_wait": 12.2
+    },
+    {
+      "date": "2026-08-23",
+      "visits": 257,
+      "true_emergencies": 10,
+      "fcfs_emergency_mean_wait": 0.3,
+      "urgency_emergency_mean_wait": 0.3,
+      "fcfs_all_mean_wait": 0.2,
+      "urgency_all_mean_wait": 0.2
+    },
+    {
+      "date": "2026-08-24",
+      "visits": 1142,
+      "true_emergencies": 47,
+      "fcfs_emergency_mean_wait": 75.2,
+      "urgency_emergency_mean_wait": 0.3,
+      "fcfs_all_mean_wait": 82.8,
+      "urgency_all_mean_wait": 84.3
+    },
+    {
+      "date": "2026-08-25",
+      "visits": 907,
+      "true_emergencies": 41,
+      "fcfs_emergency_mean_wait": 34.4,
+      "urgency_emergency_mean_wait": 0.4,
+      "fcfs_all_mean_wait": 36.4,
+      "urgency_all_mean_wait": 38.1
+    },
+    {
+      "date": "2026-08-26",
+      "visits": 942,
+      "true_emergencies": 32,
+      "fcfs_emergency_mean_wait": 42.7,
+      "urgency_emergency_mean_wait": 0.4,
+      "fcfs_all_mean_wait": 41.5,
+      "urgency_all_mean_wait": 42.2
+    },
+    {
+      "date": "2026-08-27",
+      "visits": 867,
+      "true_emergencies": 28,
+      "fcfs_emergency_mean_wait": 28.8,
+      "urgency_emergency_mean_wait": 0.3,
+      "fcfs_all_mean_wait": 29.7,
+      "urgency_all_mean_wait": 29.8
+    },
+    {
+      "date": "2026-08-28",
+      "visits": 656,
+      "true_emergencies": 30,
+      "fcfs_emergency_mean_wait": 1.2,
+      "urgency_emergency_mean_wait": 0.3,
+      "fcfs_all_mean_wait": 1.4,
+      "urgency_all_mean_wait": 1.5
+    },
+    {
+      "date": "2026-08-29",
+      "visits": 762,
+      "true_emergencies": 27,
+      "fcfs_emergency_mean_wait": 13.5,
+      "urgency_emergency_mean_wait": 0.2,
+      "fcfs_all_mean_wait": 15.6,
+      "urgency_all_mean_wait": 15.6
+    }
+  ],
+  "by_priority": [
+    {
+      "priority": 1,
+      "name": "Resuscitation",
+      "n": 514,
+      "fcfs_mean_wait": 34.8,
+      "urgency_mean_wait": 0.3
+    },
+    {
+      "priority": 2,
+      "name": "Emergency",
+      "n": 934,
+      "fcfs_mean_wait": 34.4,
+      "urgency_mean_wait": 0.3
+    },
+    {
+      "priority": 3,
+      "name": "Urgent",
+      "n": 3845,
+      "fcfs_mean_wait": 33.8,
+      "urgency_mean_wait": 0.4
+    },
+    {
+      "priority": 4,
+      "name": "Less Urgent",
+      "n": 9431,
+      "fcfs_mean_wait": 35.0,
+      "urgency_mean_wait": 6.8
+    },
+    {
+      "priority": 5,
+      "name": "Non-Urgent",
+      "n": 6731,
+      "fcfs_mean_wait": 34.9,
+      "urgency_mean_wait": 101.6
+    }
+  ],
+  "notice": "SIMULATED RESULTS \u2014 synthetic data, hypothetical queue policy. Not for clinical or operational decisions.",
+  "elapsed_seconds": 48.8
+}

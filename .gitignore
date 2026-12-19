@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+FULL_CODE/backend/.env
+FULL_CODE/backend/.env.*
+!FULL_CODE/backend/.env.example
+
+# Archives
+*.zip
+
+# Node
+node_modules/
+FULL_CODE/frontend/dist/
+*.tsbuildinfo
+
+# Dataset & runtime databases
+data/
+FULL_CODE/backend/data/
+
+# Logs and local runtime files
+*.log
+FULL_CODE/backend/data/*.db
+FULL_CODE/backend/data/*.db-wal
+FULL_CODE/backend/data/*.db-shm
+
+# OS
+.DS_Store
+Thumbs.db
